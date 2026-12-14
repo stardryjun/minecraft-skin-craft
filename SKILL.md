@@ -1,5 +1,5 @@
 ---
-name: minecraft-skin-designer
+name: minecraft-skin-craft
 description: Design, generate, lint, and 3D-verify original 64x64 Minecraft Java/Bedrock character skins aligned with global Minecraft community aesthetics (LittleSkin/Bilibili anime & guofeng, PlanetMinecraft/Skindex pixel craft, NameMC minimalist streetwear, and classic fantasy). Use whenever the user asks to create, redesign, or refine a Minecraft skin, build multi-outfit character wardrobes, adapt a character from a novel/anime/game into a Minecraft skin, or render 3D previews of 64x64 skins.
 ---
 

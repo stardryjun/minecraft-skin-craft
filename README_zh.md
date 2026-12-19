@@ -10,6 +10,8 @@
 
 它把社区高赞皮肤的像素工艺、离线 3D 五视图渲染器和自动化像素质检脚本打包成一套可复用的工作流，让 AI Agent（Claude Code、Cursor、Codex、Gemini CLI 等）能够稳定生成**可直接导入游戏的 64×64 RGBA 皮肤**。
 
+![Minecraft 皮肤效果预览](previews/output.jpg)
+
 ## 目录
 
 - [背景：为什么做这个 Skill](#背景为什么做这个-skill)
@@ -81,13 +83,16 @@ python3 scripts/render_skin_preview.py path/to/skin.png path/to/preview_3d.png
 
 ## 效果预览
 
-以下皮肤均通过本 Skill **一句话生成**，由脚本自动拍照，未经过人工处理：
+以下两张 3D 五视图为上述皮肤由本 Skill 自带脚本（`scripts/render_skin_preview.py`）**自动生成**，未经过人工处理：
 
-![Minecraft 皮肤效果预览](previews/output.jpg)
+![生成效果 - 皮肤 1 3D 五视图](previews/skin1.png)
+
+![生成效果 - 皮肤 2 3D 五视图](previews/skin2.png)
+
 ## 核心特性
 
 - **纯 Python 3 标准库，零外部依赖，无需 MCP**：不依赖 Pillow、NumPy 或任何 Node 构建环境，只需要 Python 3 即可完整运行绘皮、质检与 3D 渲染。
-- **基于社区高赞皮肤实测训练（`references/pixel-craft-rules.md`）**：
+- **总结自社区高赞皮肤的像素工艺（`references/pixel-craft-rules.md`）**：
   1. **正确的外层皮肤观念**：AI 生成皮肤时常分不清外层（Overlay）的点缀作用，容易用外层大片覆盖底层皮肤导致观感变差；本 Skill 引导 AI 合理使用外层做立体点缀。
   2. **服装设计优秀**：兼具服装剪裁结构与光影理解，避免皮肤中出现大面积同色块的木偶感。
   3. **避免生硬色块**：针对 AI 喜欢给四肢包绕描边且不善处理自然阴影的问题，本 Skill 约束了更自然的明暗过渡。
@@ -101,10 +106,10 @@ python3 scripts/render_skin_preview.py path/to/skin.png path/to/preview_3d.png
   1. 64×64 RGBA 尺寸、透明度与 `Slim / Classic` UV 体型校验
   2. 头部 8 条 3D 棱边外层接缝连续率检测
   3. 非正面（顶/背/侧）同色隐形内嵌外层占比检测
-  4. `HatFront r5` 鼻梁双格遮挡检测
-  5. `HatFront r1..r3` 刘海横向亮度跳变检测
+  4. 鼻梁双格遮挡检测
+  5. 刘海横向亮度跳变断层检测
   6. 四肢双侧描边（Pillow-Shading）检测
-  7. 非正面外层肉色泄漏检测 & `BaseFront r7` 下巴/嘴部左右不对称检测
+  7. 非正面外层肉色泄漏检测 & 下巴/嘴部左右不对称检测
 - **离线 3D 五视图与多套总览渲染（`scripts/render_skin_preview.py` / `scripts/skin_lib.py`）**：自带简易脚本，无需启动器即可导入皮肤文件自动渲染前 3/4、正面、后 3/4、背面、纯底层正面共 5 个视角，并支持多角色总览拼图。
 - **强制闭环自检（Step 4 Look-Critique-Revise）**：生成后交由 Agent 查看 3D 渲染图并返工，让 AI 不再“盲画”。
 
@@ -117,8 +122,10 @@ minecraft-skin-craft/
 ├── README_zh.md                   # 中文说明文档
 ├── LICENSE                        # MIT 开源协议
 ├── .gitignore                     # Git 忽略配置
-├── previews/                      # 效果预览图
-│   └── output.jpg
+├── previews/                      # 效果展示与脚本生成的 3D 五视图预览
+│   ├── output.jpg                 # 渲染展示图
+│   ├── skin1.png                  # 脚本生成的 3D 五视图预览
+│   └── skin2.png                  # 脚本生成的 3D 五视图预览
 ├── assets/
 │   └── palettes.json              # 预设肤色、发色与低饱和布料色阶库
 ├── references/
@@ -132,7 +139,7 @@ minecraft-skin-craft/
 
 ## 已知局限
 
-- **训练样本量有限**：规则提炼基于六十余款社区高赞皮肤，总结出的规律可能局限于这批样本的风格范围。
+- **参考样本量有限**：规则总结基于六十余款社区高赞皮肤，归纳出的规律可能局限于这批样本的风格范围。
 - **审美带有作者主观偏好**：样本挑选标准由作者决定，不一定符合所有人的审美偏好；非常欢迎在本项目基础上继续扩展和微调，沉淀出更通用的皮肤制作 Skill。
 - **模型偏好非极简风格**：为了避免出现大片同色空白，Agent 默认倾向通过服饰细节与光影层次来丰富画面，而非极简扁平风；如需极简风格，可通过提示词显式指定。
 

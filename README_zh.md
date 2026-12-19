@@ -83,11 +83,7 @@ python3 scripts/render_skin_preview.py path/to/skin.png path/to/preview_3d.png
 
 以下皮肤均通过本 Skill **一句话生成**，由脚本自动拍照，未经过人工处理：
 
-![ChatGPT 娘（Slim）3D 五视图预览](previews/01_ChatGPT娘（Slim）_3D预览.png)
-
-![Claude 娘（Slim）3D 五视图预览](previews/02_Claude娘（Slim）_3D预览.png)
-
-![Gemini 娘（Slim）3D 五视图预览](previews/03_Gemini娘（Slim）_3D预览.png)
+![Minecraft 皮肤效果预览](previews/output.jpg)
 ## 核心特性
 
 - **纯 Python 3 标准库，零外部依赖，无需 MCP**：不依赖 Pillow、NumPy 或任何 Node 构建环境，只需要 Python 3 即可完整运行绘皮、质检与 3D 渲染。
@@ -121,10 +117,8 @@ minecraft-skin-craft/
 ├── README_zh.md                   # 中文说明文档
 ├── LICENSE                        # MIT 开源协议
 ├── .gitignore                     # Git 忽略配置
-├── previews/                      # 一句话生成的御三家 3D 五视图效果预览
-│   ├── 01_ChatGPT娘（Slim）_3D预览.png
-│   ├── 02_Claude娘（Slim）_3D预览.png
-│   └── 03_Gemini娘（Slim）_3D预览.png
+├── previews/                      # 效果预览图
+│   └── output.jpg
 ├── assets/
 │   └── palettes.json              # 预设肤色、发色与低饱和布料色阶库
 ├── references/

@@ -83,11 +83,7 @@ python3 scripts/render_skin_preview.py path/to/skin.png path/to/preview_3d.png
 
 All skins below were generated **from a single prompt** using this Skill and captured automatically by script, with no manual retouching:
 
-![ChatGPT Girl (Slim) 3D five-view preview](previews/01_ChatGPT娘（Slim）_3D预览.png)
-
-![Claude Girl (Slim) 3D five-view preview](previews/02_Claude娘（Slim）_3D预览.png)
-
-![Gemini Girl (Slim) 3D five-view preview](previews/03_Gemini娘（Slim）_3D预览.png)
+![Minecraft skin showcase preview](previews/output.jpg)
 
 ## Key Features
 
@@ -122,10 +118,8 @@ minecraft-skin-craft/
 ├── README_zh.md                   # Project documentation (Simplified Chinese)
 ├── LICENSE                        # MIT License
 ├── .gitignore                     # Git ignore rules
-├── previews/                      # One-prompt 3D five-view showcase of the Big Three AI models
-│   ├── 01_ChatGPT娘（Slim）_3D预览.png
-│   ├── 02_Claude娘（Slim）_3D预览.png
-│   └── 03_Gemini娘（Slim）_3D预览.png
+├── previews/                      # Showcase preview images
+│   └── output.jpg
 ├── assets/
 │   └── palettes.json              # Preset skin tones, hair colors, and low-saturation fabric ramps
 ├── references/
